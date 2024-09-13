@@ -1,5 +1,5 @@
-# StravaGanza
-
+# StravaGANZA
+## Strava Graphic Analysis 'Nd Zone Activites
 
 
 ## Getting started
