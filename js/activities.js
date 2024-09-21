@@ -2,12 +2,13 @@
 const pagenav = document.getElementById("pagenav");
 // crea il nuovo pannello di stravaganza
 const sgMainPanel = document.createElement("ul");
-sgMainPanel.id = "stravaganza-mainpanel";
+sgMainPanel.id = "sg-mainpanel";
 sgMainPanel.className = "stravaganza pagenav";
 // crea il titolo del pannello
 const sgMainPanelTitle = document.createElement("li");
 sgMainPanelTitle.className = "group";
-const newElement = document.createElement("a");
+// aggiunge il testo del titolo
+let newElement = document.createElement("a");
 newElement.textContent = "StravaGANZA";
 sgMainPanelTitle.appendChild(newElement);
 // aggiunge il titolo al pannello
