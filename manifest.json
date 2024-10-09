@@ -17,7 +17,7 @@
   "content_scripts": [
     {
       "matches": ["*://*.strava.com/activities/*"],
-      "js": ["js/activities.js"]
+      "js": ["js/vendor/chart.umd.min.js", "js/activities.js"]
     }
   ],
   "icons": {
