@@ -1,6 +1,6 @@
-// questo script verrà eseguito in background
-// viene attivato quando l'utente clicca sull'estensione
+// this script will be run in the background
+// it gets activated when the user clicks on the extension
 chrome.browserAction.onClicked.addListener(() => {
-  // quando viene cliccata l'icona dell'estensione, viene mostrato "Hello World!" nella console
-  console.log("StravaGANZA!!");
+  // when the extension icon is clicked, "Hello World!" is shown in the console
+  console.log('StravaGANZA!!');
 });

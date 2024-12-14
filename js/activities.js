@@ -1,36 +1,36 @@
-// aggiune la voce al menu
-// recupera l'elemento pagenav ufficiale di strava
+// adds the item to the menu
+// retrieves the official strava pagenav element
 const pagenav = document.getElementById('pagenav');
-// crea il nuovo pannello di stravaganza
+// creates the new stravaganza panel
 const sgMainPanel = document.createElement('ul');
 sgMainPanel.id = 'sg-mainpanel';
 sgMainPanel.className = 'stravaganza pagenav';
-// crea il titolo del pannello
+// creates the panel title
 const sgMainPanelTitle = document.createElement('li');
 sgMainPanelTitle.className = 'group';
-// aggiunge il testo del titolo
+// adds the title text
 let newElement = document.createElement('a');
 newElement.textContent = 'StravaGANZA';
 sgMainPanelTitle.appendChild(newElement);
-// aggiunge il titolo al pannello
+// adds the title to the panel
 sgMainPanel.appendChild(sgMainPanelTitle);
-// inserisce il nuovo elemento ul dopo pagenav
+// inserts the new ul element after pagenav
 pagenav.parentNode.insertBefore(sgMainPanel, pagenav.nextSibling);
 
-// aggiunge il pannello dei grafici
-// recupera l'elemento dei grafici di analisi di strava
+// adds the chart panel
+// retrieves the strava analysis charts element
 const stackedChart = document.getElementById('stacked-chart');
-// crea il nuovo pannello dei grafici
+// creates the new chart panel
 const sgGraphPanel = document.createElement('div');
 sgGraphPanel.id = 'sg-graphpanel';
 
 const canvas = document.createElement('canvas');
 canvas.id = 'myChart';
 
-// Add the chart container to the graph panel
+// adds the chart container to the graph panel
 sgGraphPanel.appendChild(canvas);
 
-// inserisce il nuovo elementodopo pagenav
+// inserts the new element after pagenav
 stackedChart.parentElement.insertBefore(sgGraphPanel, stackedChart.nextSibling);
 
 const ctx = document.getElementById('myChart');
