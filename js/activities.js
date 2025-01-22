@@ -1,4 +1,4 @@
-// adds the item to the menu
+// adds the stravaganza item to the menu
 // retrieves the official strava pagenav element
 const pagenav = document.getElementById('pagenav');
 // creates the new stravaganza panel
@@ -17,9 +17,36 @@ sgMainPanel.appendChild(sgMainPanelTitle);
 // inserts the new ul element after pagenav
 pagenav.parentNode.insertBefore(sgMainPanel, pagenav.nextSibling);
 
+// adds the stravaganza stats section
+
+// TODO MIC rules
+// margin-top: 5px;
+// margin-bottom: 5px;
+// border-top: 1px solid yellow;
+// border-bottom: 1px solid yellow;
+
+const sectionMoreStatsParent = document.querySelector('.section.more-stats').parentElement;
+const sgSectionStats = document.createElement('ul');
+sgSectionStats.id = 'sg-section-stats';
+sgSectionStats.className = 'inline-stats section secondary-stats sg-stats';
+sectionMoreStatsParent.insertBefore(sgSectionStats, sectionMoreStatsParent.querySelector('.section.more-stats'));
+// add the Pozzi Index
+const powerLi = document.createElement('li');
+const powerStrongEl = document.createElement('strong');
+powerStrongEl.textContent = '2.98';
+const powerDivEl = document.createElement('div');
+powerDivEl.className = 'label';
+powerDivEl.textContent = 'Pozzi Index';
+powerLi.appendChild(powerStrongEl);
+powerLi.appendChild(powerDivEl);
+sgSectionStats.appendChild(powerLi);
+
+
+
 // adds the chart panel
+/*
 // retrieves the strava analysis charts element
-const stackedChart = document.getElementById('stacked-chart');
+const stackedChart = document.getElementById('similar-activities-teaser');
 // creates the new chart panel
 const sgGraphPanel = document.createElement('div');
 sgGraphPanel.id = 'sg-graphpanel';
@@ -55,3 +82,4 @@ new Chart(ctx, {
     },
   },
 });
+*/
