@@ -1,3 +1,6 @@
+// STRVA-GANZA MENU
+// remove existing menu
+document.getElementById('sg-mainpanel')?.remove();
 // adds the stravaganza item to the menu
 // retrieves the official strava pagenav element
 const pagenav = document.getElementById('pagenav');
@@ -17,14 +20,10 @@ sgMainPanel.appendChild(sgMainPanelTitle);
 // inserts the new ul element after pagenav
 pagenav.parentNode.insertBefore(sgMainPanel, pagenav.nextSibling);
 
+// STATS SECTION
+// remove existing stats section
+document.getElementById('sg-section-stats')?.remove();
 // adds the stravaganza stats section
-
-// TODO MIC rules
-// margin-top: 5px;
-// margin-bottom: 5px;
-// border-top: 1px solid yellow;
-// border-bottom: 1px solid yellow;
-
 const sectionMoreStatsParent = document.querySelector('.section.more-stats').parentElement;
 const sgSectionStats = document.createElement('ul');
 sgSectionStats.id = 'sg-section-stats';
@@ -40,7 +39,6 @@ powerDivEl.textContent = 'Pozzi Index';
 powerLi.appendChild(powerStrongEl);
 powerLi.appendChild(powerDivEl);
 sgSectionStats.appendChild(powerLi);
-
 
 
 // adds the chart panel
