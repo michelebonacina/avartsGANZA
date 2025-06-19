@@ -48,3 +48,6 @@ Thumbs.db
 
 # others
 .prittier*
+
+# versions 
+*.xpi
