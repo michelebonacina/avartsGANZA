@@ -4,3 +4,7 @@ ul.inline-stats.section.secondary-stats.sg-stats {
   margin-top: 5px;
   margin-bottom: 5px;
 }
+
+ul.inline-stats.section.secondary-stats.sg-stats li {
+  text-align: center;
+}
