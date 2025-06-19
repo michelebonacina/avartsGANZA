@@ -5,8 +5,12 @@
 const fetchActivityData = async () => {
   try {
     // get activity data from strava
-    const activityId = window.location.pathname.split('/').pop(); // Retrieve the last segment of the URL
-    const response = await fetch(`https://www.strava.com/activities/${activityId}/streams?stream_types[]=altitude&stream_types[]=distance`);
+    const pathSegments = window.location.pathname.split('/');
+    const activitiesIndex = pathSegments.indexOf('activities');
+    const activityId = activitiesIndex !== -1 ? pathSegments[activitiesIndex + 1] : null; // Retrieve id after "activities"
+    const response = await fetch(
+      `https://www.strava.com/activities/${activityId}/streams?stream_types[]=time&stream_types[]=altitude&stream_types[]=distance`
+    );
     const data = await response.json();
     // calculate data
     let totalDistance = 0;
@@ -16,16 +20,20 @@ const fetchActivityData = async () => {
       totalDistance = Math.round(data.distance[data.distance.length - 1] / 10) / 100;
     }
     if (Array.isArray(data.altitude)) {
+      const velocityTolerance = 2;
       // the total ascent is the sum of the difference between every two element (the seconds vs the the first)
       // only if the result is greates than zero
       totalAscent =
         Math.round(
           data.altitude.reduce((sum, value, index, array) => {
             if (index > 0) {
-              // calculate the differente
-              const difference = value - array[index - 1];
-              // sum the difference to total only if greater than zero
-              return sum + (difference > 0 ? difference : 0);
+              const distanceChange = data.distance[index] - data.distance[index - 1];
+              const timeChange = data.time[index] - data.time[index - 1];
+              const elevationChange = value - array[index - 1];
+              const velocity = (distanceChange / timeChange / 1000) * 3600;
+              if (velocity > velocityTolerance && elevationChange > 0) {
+                return sum + elevationChange;
+              }
             }
             return sum;
           }, 0) * 100
@@ -125,7 +133,6 @@ new Chart(ctx, {
 // calculate activity data
 // get activity information
 fetchActivityData().then((result) => {
-  console.log(result);
   // calculate Pozzi Index - totalAscentInMeters / totalDistanceInKm
   const pozziIndex = Math.round((result.totalAscent / result.totalDistance) * 100) / 100;
   document.getElementById('pozziIndexEl').textContent = pozziIndex;
