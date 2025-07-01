@@ -2,23 +2,27 @@
  * Fetch activity data from strava.
  * @returns fetched activity data
  */
-const fetchActivityData = async () => {
+const fetchActivityData = async (powerDistributionInterval) => {
   try {
     // get activity data from strava
     const pathSegments = window.location.pathname.split('/');
     const activitiesIndex = pathSegments.indexOf('activities');
-    const activityId = activitiesIndex !== -1 ? pathSegments[activitiesIndex + 1] : null; // Retrieve id after "activities"
-    const response = await fetch(
-      `https://www.strava.com/activities/${activityId}/streams?stream_types[]=time&stream_types[]=altitude&stream_types[]=distance`
-    );
+    const activityId = activitiesIndex !== -1 ? pathSegments[activitiesIndex + 1] : null;
+    let fetchUrl = `https://www.strava.com/activities/${activityId}/streams?stream_types[]=time&stream_types[]=altitude&stream_types[]=distance`;
+    if (powerDistributionInterval) {
+      fetchUrl += '&stream_types[]=watts';
+    }
+    const response = await fetch(fetchUrl);
     const data = await response.json();
     // calculate data
+    // total distance
     let totalDistance = 0;
-    let totalAscent = 0;
     if (Array.isArray(data.distance)) {
       // the total distance is the last element of the array
       totalDistance = Math.round(data.distance[data.distance.length - 1] / 10) / 100;
     }
+    // total ascent
+    let totalAscent = 0;
     if (Array.isArray(data.altitude)) {
       const velocityTolerance = 2;
       // the total ascent is the sum of the difference between every two element (the seconds vs the the first)
@@ -39,8 +43,24 @@ const fetchActivityData = async () => {
           }, 0) * 100
         ) / 100;
     }
+    // power distibution
+    let powerDistribution = [];
+    if (powerDistributionInterval && Array.isArray(data.watts)) {
+      // initialize the powerDistribution array
+      const max_value = Math.max(...data.watts);
+      const num_intervals = Math.floor(max_value / powerDistributionInterval) + 1;
+      powerDistribution = new Array(num_intervals).fill(0);
+      // count the elements in each interval
+      data.watts.forEach((watt) => {
+        const index = Math.floor(watt / powerDistributionInterval);
+        if (index < num_intervals) {
+          // ensure we don't exceed the array bounds
+          powerDistribution[index]++;
+        }
+      });
+    }
     // return data
-    return { totalDistance, totalAscent };
+    return { totalDistance, totalAscent, powerDistributionInterval, powerDistribution };
   } catch (error) {
     console.error('Error fetching data:', error);
   }
@@ -89,51 +109,50 @@ pozziIndexLi.appendChild(pozziIndexStrongEl);
 pozziIndexLi.appendChild(pozziIndexDivEl);
 sgSectionStats.appendChild(pozziIndexLi);
 
+// GRAPH SECTION
 // adds the chart panel
-/*
 // retrieves the strava analysis charts element
 const stackedChart = document.getElementById('similar-activities-teaser');
 // creates the new chart panel
 const sgGraphPanel = document.createElement('div');
 sgGraphPanel.id = 'sg-graphpanel';
-
+// remove old and create new canvas
+document.getElementById('powerDistributionChart')?.remove();
 const canvas = document.createElement('canvas');
-canvas.id = 'myChart';
-
+canvas.id = 'powerDistributionChart';
 // adds the chart container to the graph panel
 sgGraphPanel.appendChild(canvas);
-
 // inserts the new element after pagenav
 stackedChart.parentElement.insertBefore(sgGraphPanel, stackedChart.nextSibling);
-
-const ctx = document.getElementById('myChart');
-
-new Chart(ctx, {
-  type: 'bar',
-  data: {
-    labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
-    datasets: [
-      {
-        label: '# of Votes',
-        data: [12, 19, 3, 5, 2, 3],
-        borderWidth: 1,
-      },
-    ],
-  },
-  options: {
-    scales: {
-      y: {
-        beginAtZero: true,
-      },
-    },
-  },
-});
-*/
-
-// calculate activity data
+const ctx = document.getElementById('powerDistributionChart');
 // get activity information
-fetchActivityData().then((result) => {
+fetchActivityData(10).then((result) => {
+  // calculate activity data
   // calculate Pozzi Index - totalAscentInMeters / totalDistanceInKm
   const pozziIndex = Math.round((result.totalAscent / result.totalDistance) * 100) / 100;
   document.getElementById('pozziIndexEl').textContent = pozziIndex;
+  // prepare power distribution chart
+  const powerDistributionData = result.powerDistribution.map((value, index) => (index == 0 ? 0 : value));
+  const powerDistributionLabel = powerDistributionData.map((value, index) => index * result.powerDistributionInterval);
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: powerDistributionLabel,
+      datasets: [
+        {
+          label: `Power Distribution ${result.powerDistributionInterval}W Interval`,
+          backgroundColor: 'rgba(80, 0, 80, 0.75)',
+          data: powerDistributionData,
+          borderWidth: 1,
+        },
+      ],
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true,
+        },
+      },
+    },
+  });
 });
