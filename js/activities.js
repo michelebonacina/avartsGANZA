@@ -60,6 +60,7 @@ const fetchActivityData = async (powerDistributionInterval) => {
       });
     }
     // return data
+    console.log({ totalDistance, totalAscent, powerDistributionInterval, powerDistribution });
     return { totalDistance, totalAscent, powerDistributionInterval, powerDistribution };
   } catch (error) {
     console.error('Error fetching data:', error);
@@ -117,6 +118,7 @@ const stackedChart = document.getElementById('heading');
 const sgGraphPanel = document.createElement('div');
 sgGraphPanel.id = 'sg-graphpanel';
 sgGraphPanel.className = 'sg-graphpanel';
+sgGraphPanel.setAttribute('hidden', 'true');
 // remove old and create new canvas
 document.getElementById('powerDistributionChart')?.remove();
 const canvas = document.createElement('canvas');
@@ -133,27 +135,31 @@ fetchActivityData(10).then((result) => {
   const pozziIndex = Math.round((result.totalAscent / result.totalDistance) * 100) / 100;
   document.getElementById('pozziIndexEl').textContent = pozziIndex;
   // prepare power distribution chart
-  const powerDistributionData = result.powerDistribution.map((value, index) => (index == 0 ? 0 : value));
-  const powerDistributionLabel = powerDistributionData.map((value, index) => index * result.powerDistributionInterval);
-  new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: powerDistributionLabel,
-      datasets: [
-        {
-          label: `Power Distribution ${result.powerDistributionInterval}W Interval`,
-          backgroundColor: 'rgba(80, 0, 80, 0.75)',
-          data: powerDistributionData,
-          borderWidth: 1,
-        },
-      ],
-    },
-    options: {
-      scales: {
-        y: {
-          beginAtZero: true,
+  if (result.powerDistribution.length > 0) {
+    console.log('OK');
+    const powerDistributionData = result.powerDistribution.map((value, index) => (index == 0 ? 0 : value));
+    const powerDistributionLabel = powerDistributionData.map((value, index) => index * result.powerDistributionInterval);
+    document.getElementById('sg-graphpanel').removeAttribute('hidden');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: powerDistributionLabel,
+        datasets: [
+          {
+            label: `Power Distribution ${result.powerDistributionInterval}W Interval`,
+            backgroundColor: 'rgba(80, 0, 80, 0.75)',
+            data: powerDistributionData,
+            borderWidth: 1,
+          },
+        ],
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true,
+          },
         },
       },
-    },
-  });
+    });
+  }
 });
