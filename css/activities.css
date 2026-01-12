@@ -8,3 +8,8 @@ ul.inline-stats.section.secondary-stats.sg-stats {
 ul.inline-stats.section.secondary-stats.sg-stats li {
   text-align: center;
 }
+
+div.sg-graphpanel {
+  margin-top: 20px;
+  border: 1px solid purple;
+}

@@ -81,7 +81,7 @@ const sgMainPanelTitle = document.createElement('li');
 sgMainPanelTitle.className = 'group';
 // adds the title text
 let newElement = document.createElement('a');
-newElement.textContent = 'StravaGANZA';
+newElement.textContent = 'avartsGANZA';
 sgMainPanelTitle.appendChild(newElement);
 // adds the title to the panel
 sgMainPanel.appendChild(sgMainPanelTitle);
@@ -112,10 +112,11 @@ sgSectionStats.appendChild(pozziIndexLi);
 // GRAPH SECTION
 // adds the chart panel
 // retrieves the strava analysis charts element
-const stackedChart = document.getElementById('similar-activities-teaser');
+const stackedChart = document.getElementById('heading');
 // creates the new chart panel
 const sgGraphPanel = document.createElement('div');
 sgGraphPanel.id = 'sg-graphpanel';
+sgGraphPanel.className = 'sg-graphpanel';
 // remove old and create new canvas
 document.getElementById('powerDistributionChart')?.remove();
 const canvas = document.createElement('canvas');
