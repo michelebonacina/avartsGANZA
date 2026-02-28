@@ -76,7 +76,7 @@ const pagenav = document.getElementById('pagenav');
 // creates the new stravaganza panel
 const sgMainPanel = document.createElement('ul');
 sgMainPanel.id = 'sg-mainpanel';
-sgMainPanel.className = 'stravaganza pagenav';
+sgMainPanel.className = ' pagenav';
 // creates the panel title
 const sgMainPanelTitle = document.createElement('li');
 sgMainPanelTitle.className = 'group';
@@ -92,7 +92,7 @@ pagenav.parentNode.insertBefore(sgMainPanel, pagenav.nextSibling);
 // STATS SECTION
 // remove existing stats section
 document.getElementById('sg-section-stats')?.remove();
-// adds the stravaganza stats section
+// adds the  stats section
 const sectionMoreStatsParent = document.querySelector('.section.more-stats').parentElement;
 const sgSectionStats = document.createElement('ul');
 sgSectionStats.id = 'sg-section-stats';

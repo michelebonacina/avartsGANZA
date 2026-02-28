@@ -11,7 +11,7 @@
   "browser_action": {
     "default_popup": "pages/popup.html",
     "default_icon": {
-      "48": "icons/stravaganza-48.png"
+      "48": "icons/avartsganza-48.png"
     }
   },
   "content_scripts": [
@@ -22,6 +22,9 @@
     }
   ],
   "icons": {
-    "48": "icons/stravaganza-48.png"
+    "16": "icons/avartsganza-16.png",
+    "32": "icons/avartsganza-32.png",
+    "48": "icons/avartsganza-48.png",
+    "128": "icons/avartsganza-128.png"
   }
 }
