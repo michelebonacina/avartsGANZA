@@ -1,4 +1,4 @@
-# avartSGANZA
+# avartsGANZA
 
 **Strava Graphic Analysis 'Nd Zone Activities**
 
@@ -22,7 +22,7 @@ A Chrome extension that enhances your Strava activity analysis with advanced per
 
 ### Chrome Web Store (Coming Soon)
 
-- Search for "avartSGANZA" in the Chrome Web Store
+- Search for "avartsGANZA" in the Chrome Web Store
 - Click "Add to Chrome" to install
 
 ### Manual Installation (GitHub Distribution)

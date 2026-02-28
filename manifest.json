@@ -1,14 +1,13 @@
 {
-  "manifest_version": 2,
-  "name": "avartSGANZA",
+  "manifest_version": 3,
+  "name": "avartsGANZA",
   "version": "1.0.0",
   "description": "Strava Graphic Analysis 'Nd Zone Activites",
   "permissions": ["activeTab"],
   "background": {
-    "scripts": ["js/background.js"],
-    "persistent": false
+    "service_worker": "js/background.js"
   },
-  "browser_action": {
+  "action": {
     "default_popup": "pages/popup.html",
     "default_icon": {
       "48": "icons/avartsganza-48.png"
