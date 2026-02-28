@@ -51,16 +51,19 @@ const fetchActivityData = async (powerDistributionInterval) => {
       const num_intervals = Math.floor(max_value / powerDistributionInterval) + 1;
       powerDistribution = new Array(num_intervals).fill(0);
       // count the elements in each interval
-      data.watts.forEach((watt) => {
-        const index = Math.floor(watt / powerDistributionInterval);
-        if (index < num_intervals) {
-          // ensure we don't exceed the array bounds
-          powerDistribution[index]++;
+      data.watts.forEach((watt, dateIndex) => {
+        if (dateIndex > 0) {
+          // ignore the first element
+          const index = Math.floor(watt / powerDistributionInterval);
+          if (index < num_intervals) {
+            // ensure we don't exceed the array bounds
+            // increase the power distribution by the time maintained in the interval
+            powerDistribution[index] += data.time[dateIndex] - data.time[dateIndex - 1];
+          }
         }
       });
     }
     // return data
-    console.log({ totalDistance, totalAscent, powerDistributionInterval, powerDistribution });
     return { totalDistance, totalAscent, powerDistributionInterval, powerDistribution };
   } catch (error) {
     console.error('Error fetching data:', error);
