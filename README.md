@@ -31,10 +31,10 @@ A Chrome extension that enhances your Strava activity analysis with advanced per
 - Search for "avartsGANZA" in the Chrome Web Store
 - Click "Add to Chrome" to install
 
-### Manual Installation (GitHub Distribution)
+### Manual Installation (GitLab Distribution)
 
 1. **Download the Extension**
-   - Download the latest release from the [Releases page](https://gitlab.com/michele.bonacina/avartsganza/releases)
+   - Download the latest release from the [Releases page](https://gitlab.com/michele.bonacina/avartsganza/-/releases)
    - Extract the ZIP file to a folder
 
 2. **Enable Developer Mode in Chrome**
