@@ -112,6 +112,17 @@ pozziIndexDivEl.textContent = 'Pozzi Index';
 pozziIndexLi.appendChild(pozziIndexStrongEl);
 pozziIndexLi.appendChild(pozziIndexDivEl);
 sgSectionStats.appendChild(pozziIndexLi);
+// add the Mas Index
+const masIndexLi = document.createElement('li');
+const masIndexStrongEl = document.createElement('strong');
+masIndexStrongEl.id = 'masIndexEl';
+masIndexStrongEl.textContent = '-';
+const masIndexDivEl = document.createElement('div');
+masIndexDivEl.className = 'label';
+masIndexDivEl.textContent = 'Mas Index';
+masIndexLi.appendChild(masIndexStrongEl);
+masIndexLi.appendChild(masIndexDivEl);
+sgSectionStats.appendChild(masIndexLi);
 
 // GRAPH SECTION
 // adds the chart panel
@@ -137,6 +148,9 @@ fetchActivityData(10).then((result) => {
   // calculate Pozzi Index - totalAscentInMeters / totalDistanceInKm
   const pozziIndex = Math.round((result.totalAscent / result.totalDistance) * 100) / 100;
   document.getElementById('pozziIndexEl').textContent = pozziIndex;
+  // calculate Mas Index - totalAscentInMeters / totalDistanceInKm
+  const masIndex = Math.round((((result.totalAscent / result.totalDistance) * 2) / 30) * 1000) / 1000;
+  document.getElementById('masIndexEl').textContent = masIndex;
   // prepare power distribution chart
   if (result.powerDistribution.length > 0) {
     console.log('OK');
