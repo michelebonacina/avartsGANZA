@@ -12,7 +12,7 @@ A Chrome extension that enhances your Strava activity analysis with advanced per
 - **Performance Insight**: Provides an immediate understanding of ride difficulty and effort level
 - **Activity Comparison**: Allows you to compare different activities using a standardized difficulty metric
 
-### � Mas Index
+### 📊 Mas Index
 
 - **Ride Difficulty Scale**: The Mas Index is a ride difficulty index where **1 represents the threshold between easy and hard tours**. Higher values indicate progressively harder rides.
 - **Standardized Benchmark**: Provides a clear, numerical difficulty rating that makes it easy to gauge ride intensity at a glance
