@@ -69,5 +69,3 @@ A Chrome extension that enhances your Strava activity analysis with advanced per
 - ✅ Activities with power meter data
 - ✅ Activities without power data (Pozzi Index only)
 - ✅ Both free and premium Strava accounts
-
-## 📁 Extension Structure
